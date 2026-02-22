@@ -34,10 +34,10 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ result: text });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error generating meal plan:", error);
     return NextResponse.json(
-      { error: "Failed to generate meal plan" },
+      { error: `Failed to generate meal plan: ${error.message || String(error)}` },
       { status: 500 }
     );
   }

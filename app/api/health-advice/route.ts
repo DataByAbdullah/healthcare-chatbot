@@ -63,9 +63,10 @@ Keep it SHORT, PRACTICAL, and ACTION-FOCUSED. No long explanations or theory.
     }
 
     return NextResponse.json({ result: text });
-  } catch (error) {
+  } catch (error: any) {
+    console.error("Error generating advice:", error);
     return NextResponse.json(
-      { error: "Failed to generate advice" },
+      { error: `Failed to generate advice: ${error.message || String(error)}` },
       { status: 500 }
     );
   }

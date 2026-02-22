@@ -54,10 +54,10 @@ Assistant:
     }
 
     return NextResponse.json({ result: text });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error generating chat response:", error);
     return NextResponse.json(
-      { error: "Failed to generate chat response" },
+      { error: `Failed to generate chat response: ${error.message || String(error)}` },
       { status: 500 }
     );
   }

@@ -48,10 +48,10 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ result: text });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error processing image:", error);
     return NextResponse.json(
-      { error: "Failed to process image" },
+      { error: `Failed to process image: ${error.message || String(error)}` },
       { status: 500 }
     );
   }
